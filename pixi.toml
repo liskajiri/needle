@@ -26,6 +26,7 @@ noarch = false
 
 [package.host-dependencies]
 hatchling = "*"
+python = ">=3.13.7,<3.14"
 
 [package.run-dependencies]
 ndarray_backend_cpu = { path = "backends/cpu" }
