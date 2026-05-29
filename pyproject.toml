@@ -95,7 +95,6 @@ omit = ["tests/*"]
 branch = true
 context = "test"
 parallel = true
-concurrency = ["multiprocessing"]
 
 [tool.coverage.report]
 show_missing = true
