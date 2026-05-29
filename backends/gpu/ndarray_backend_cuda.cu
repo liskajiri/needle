@@ -203,7 +203,7 @@ void ScalarSetitem(size_t size, scalar_t val, CudaArray *out,
      * Args:
      *   size: number of elements to write in out array (note that this will
      * note be the same as out.size, because out is a non-compact subset array);
-     * it _will_ be the same as the product of items in shape, but covenient to
+     * it _will_ be the same as the product of items in shape, but convenient to
      * just pass it here. val: scalar value to write to out: non-compact array
      * whose items are to be written shape: shapes of each dimension of out
      * strides: strides of the out array offset: offset of the out array
