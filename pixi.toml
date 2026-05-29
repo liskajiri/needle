@@ -114,33 +114,32 @@ benchmark = { features = ["benchmark"], solve-group = "test" }
 train = ["train"]
 
 [dependencies]
-python = ">=3.13.7,<3.14"
+python = ">=3.13.13,<3.14"
 needle = { path = "." }
 ndarray_backend_cpu = { path = "backends/cpu" }
 numpy_backend = { path = "backends/numpy" }
 
 [feature.notebooks.dependencies]
-marimo = ">=0.12.8,<0.13"
-pytorch = ">=2.6.0,<3"
+marimo = ">=0.23.8,<0.24"
+pytorch = ">=2.7.1,<3"
 
 [feature.lint.dependencies]
-pyright = ">=1.1.404,<2"
-basedpyright = ">=1.31.3,<2"
-prek = ">=0.2.3,<0.3"
+pyright = ">=1.1.409,<2"
+prek = ">=0.4.3,<0.5"
 
 [feature.lint.tasks]
 lint = "prek run --all-files --color=always --show-diff-on-failure"
 type_check = "pyright"
 
 [feature.test.dependencies]
-pytest = ">=8.4.1,<9"
+pytest = ">=8.4.2,<9"
 pytest-sugar = ">=1.1.1,<2"
 pytest-xdist = ">=3.8.0,<4"
-hypothesis = ">=6.138.7,<7"
+hypothesis = ">=6.155.0,<7"
 pytest-randomly = ">=3.15.0,<4"
 pytorch = ">=2.7.1,<3"
 # TODO: Investigate other coverage tools: https://github.com/plasma-umass/slipcover
-coverage = ">=7.10.5,<8"
+coverage = ">=7.14.1,<8"
 
 
 [feature.test.tasks]
@@ -167,10 +166,10 @@ TEST_REPORT_PATH = "reports/test_report"
 # pytest-testmon = ">=2.1.3, <3"
 
 [feature.benchmark.dependencies]
-pytest = ">=8.4.1,<9"
-pytest-codspeed = ">=4.0.0,<5"
-pytest-split = ">=0.10.0,<0.11"
-pytest-benchmark = ">=5.1.0,<6"
+pytest = ">=8.4.2,<9"
+pytest-codspeed = ">=5.0.3,<6"
+pytest-split = ">=0.11.0,<0.12"
+pytest-benchmark = ">=5.2.3,<6"
 pytorch = ">=2.7.1,<3"
 
 [feature.benchmark.tasks]
@@ -181,10 +180,10 @@ benchmarks_local = { cmd = "pytest benchmarks/ $BENCHMARK_OPTIONS", env = { BENC
 benchmark_matmul = { cmd = "pytest benchmarks/test_matmul.py --codspeed" }
 
 [feature.benchmark.pypi-dependencies]
-scalene = ">=1.5.54, <2"
+scalene = ">=2.3.0, <3"
 
 [feature.train.dependencies]
-tqdm = ">=4.67.1,<5"
+tqdm = ">=4.67.3,<5"
 
 [feature.train.tasks]
 train_resnet_cifar = { cmd = "python -m apps.train_resnet --log=INFO", depends-on = [
